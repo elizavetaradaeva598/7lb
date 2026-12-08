@@ -1,4 +1,4 @@
-﻿import { normalizeServerUrl } from "./storage.js";
+import { normalizeServerUrl } from "./storage.js";
 
 async function parseResponse(response) {
   if (response.status === 204) {
@@ -43,11 +43,11 @@ export function createApiClient(baseUrl, fetchFn = fetch) {
         body: JSON.stringify(payload)
       }).then(parseResponse);
     },
-    increaseBudget(tripId, budget) {
+    increaseBudget(tripId, newBudget) {
       return fetchFn(`${root}/trips/${tripId}/budget`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ budget })
+        body: JSON.stringify({ new_budget: newBudget })
       }).then(parseResponse);
     },
     addExpense(tripId, payload) {
