@@ -5,6 +5,7 @@
 ## Docker-образ сервера (ЛР № 6)
 
 docker pull ghcr.io/elizavetaradaeva598/6lb:latest
+
 docker run --rm -p 8000:8000 ghcr.io/elizavetaradaeva598/6lb:latest
 
 ## Локальный запуск интерфейса
